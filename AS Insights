@@ -1,0 +1,639 @@
+<style>
+  .acq-page,
+  .acq-page * {
+    box-sizing: border-box;
+  }
+
+  .acq-page {
+    --navy: #0d2252;
+    --navy-mid: #1a3870;
+    --off-white: #f7f7f5;
+    --white: #ffffff;
+    --ink: #1c1c1c;
+    --mid: #4a5568;
+    --rule: #cbd5e0;
+    --rule-lt: #e8edf4;
+
+    background: var(--off-white);
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 300;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .acq-page a {
+    color: inherit;
+  }
+
+  .acq-logo-name {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600;
+    font-size: 20px;
+    color: var(--navy);
+    letter-spacing: 0.01em;
+  }
+
+  .acq-logo-sub {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin-top: 3px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--navy);
+  }
+
+  .acq-hero {
+    background: var(--navy);
+    color: var(--white);
+    padding: 72px 48px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .acq-hero::before {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -60px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(45, 79, 142, 0.5) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .acq-hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .acq-hero-kicker {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .acq-hero-kicker::before {
+    content: "";
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  .acq-hero h1 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    color: var(--white);
+    max-width: 790px;
+    margin: 0 0 24px;
+  }
+
+  .acq-hero h1 em {
+    font-style: italic;
+  }
+
+  .acq-standfirst {
+    font-size: 20px;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.72);
+    max-width: 700px;
+    line-height: 1.6;
+    margin: 0 0 36px;
+  }
+
+  .acq-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .acq-byline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .acq-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .acq-byline-info {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.4;
+  }
+
+  .acq-byline-info strong {
+    display: block;
+    color: rgba(255, 255, 255, 0.88);
+    font-weight: 500;
+    font-size: 12px;
+  }
+
+  .acq-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .acq-date {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    letter-spacing: 0.04em;
+  }
+
+  .acq-image {
+    width: 100%;
+    height: 480px;
+    background-image:
+      linear-gradient(180deg, rgba(13, 34, 82, 0.05), rgba(13, 34, 82, 0.28)),
+      url("https://images.squarespace-cdn.com/content/v1/698371d8be88c40739063976/a5c68cc6-fe2b-4e23-9d7a-b6cbb41a3543/must_see_poetto_beach.jpg?format=750w");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .acq-caption {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 10px 48px 0;
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 10.5px;
+    color: var(--mid);
+    letter-spacing: 0.03em;
+  }
+
+  .acq-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 48px 48px 64px;
+    display: grid;
+    grid-template-columns: 1fr 252px;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .acq-body p {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--ink);
+    margin: 0 0 22px;
+  }
+
+  .acq-body p strong {
+    font-weight: 500;
+  }
+
+  .acq-body p.acq-lead::first-letter {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 82px;
+    font-weight: 600;
+    float: left;
+    line-height: 0.72;
+    margin-right: 6px;
+    margin-top: 10px;
+    color: var(--navy);
+  }
+
+  .acq-rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 36px 0;
+  }
+
+  .acq-subhead {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--navy);
+    margin: 0 0 16px;
+    letter-spacing: -0.2px;
+  }
+
+  .acq-pullquote {
+    border-top: 2px solid var(--navy);
+    border-bottom: 1px solid var(--rule);
+    padding: 22px 0;
+    margin: 32px 0;
+  }
+
+  .acq-pullquote p {
+    font-size: 23px !important;
+    font-style: italic !important;
+    font-weight: 400 !important;
+    line-height: 1.45 !important;
+    color: var(--navy) !important;
+    margin: 0 !important;
+  }
+
+  .acq-sidebar {
+    padding-top: 2px;
+  }
+
+  .acq-sidebar-box {
+    border-top: 2px solid var(--navy);
+    padding: 20px 0;
+    margin-bottom: 28px;
+  }
+
+  .acq-sidebar-box h3 {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--navy);
+    margin: 0 0 16px;
+  }
+
+  .acq-sidebar-box p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--mid);
+    margin: 0 0 10px;
+  }
+
+  .acq-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule-lt);
+  }
+
+  .acq-stat:last-child {
+    border-bottom: none;
+  }
+
+  .acq-stat-label {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 11px;
+    color: var(--mid);
+    max-width: 130px;
+    line-height: 1.3;
+  }
+
+  .acq-stat-value {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--navy);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .acq-stat-value.up {
+    color: #1a5c35;
+  }
+
+  .acq-footer {
+    background: var(--white);
+    border-top: 1px solid var(--rule-lt);
+    padding: 28px 48px;
+  }
+
+  .acq-footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .acq-footer-brand {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .acq-disclaimer {
+    font-family: "DM Sans", Arial, sans-serif;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #718096;
+    max-width: 760px;
+  }
+
+  .acq-disclaimer strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  .acq-footer-small {
+    font-family: "DM Sans", Arial, sans-serif;
+    margin-top: 12px;
+    font-size: 10px;
+    color: #a0aec0;
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 720px) {
+    .acq-hero {
+      padding: 44px 20px 40px;
+    }
+
+    .acq-standfirst {
+      font-size: 18px;
+    }
+
+    .acq-image {
+      height: 320px;
+    }
+
+    .acq-caption {
+      padding: 8px 20px 0;
+    }
+
+    .acq-wrap {
+      grid-template-columns: 1fr;
+      padding: 32px 20px 48px;
+      gap: 36px;
+    }
+
+    .acq-footer {
+      padding: 24px 20px;
+    }
+
+    .acq-footer-inner {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>
+
+<div class="acq-page">
+
+  <section class="acq-hero">
+    <div class="acq-hero-inner">
+      <div class="acq-hero-kicker">AcquireSide Property Intelligence</div>
+
+      <h1>Cagliari: the <em>urban case</em> that coastal buyers keep overlooking</h1>
+
+      <p class="acq-standfirst">
+        While international capital floods Sardinia's beaches, the island's capital offers historic-centre apartments,
+        year-round rental demand, and a price arbitrage against every major Italian city — with connectivity that few
+        Mediterranean rivals can match.
+      </p>
+
+      <div class="acq-meta">
+        <div class="acq-byline">
+          <div class="acq-avatar">AI</div>
+          <div class="acq-byline-info">
+            <strong>Alessandro Iacoponi</strong>
+            Lead Advisor, AcquireSide
+          </div>
+        </div>
+
+        <div class="acq-divider"></div>
+
+        <div class="acq-date">29 April 2026 · 8 min read</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="acq-image"></div>
+
+  <p class="acq-caption">
+    Poetto beach, Cagliari — the city's long urban coastline, connecting Mediterranean lifestyle appeal with year-round
+    infrastructure, airport access, and historic-centre depth. © AcquireSide Property
+  </p>
+
+  <div class="acq-wrap">
+    <article class="acq-body">
+
+      <p class="acq-lead">
+        Sardinia's property narrative has been written, almost exclusively, in the language of coastline. Porto Cervo,
+        Villasimius, the Maddalena Archipelago — these are the names that appear in the glossy publications and the
+        conversations of well-travelled buyers. Cagliari, the island's capital of 430,000 people and its unquestioned
+        economic and civic heart, has tended to feature only as the place you pass through on the way to somewhere else.
+        That misreading is, for the patient investor, an opportunity.
+      </p>
+
+      <p>
+        The numbers are instructive. <strong>Cagliari's residential property averages €2,200 to €2,550 per square metre</strong>
+        — broadly in line with the Sardinian island average, and a fraction of the cost of comparable historic-centre stock
+        in Florence (€5,500), Bologna (€3,550), or even Rome (€3,050). For a regional capital with a direct airport serving
+        some thirty European cities, a university of 28,000 students, a functioning cruise port, and a historic centre of
+        genuine distinction, that pricing merits serious attention.
+      </p>
+
+      <p>
+        The city's four historic quartieri — Castello, Marina, Stampace, and Villanova — constitute some of the most
+        architecturally compelling urban fabric in the Italian south. Castello sits within medieval fortified walls on a
+        high limestone bluff, its Pisan towers and the bastioned terrace of Saint Remy commanding views across the entire
+        Gulf of Angels. Marina, immediately below, is the mercantile quarter that has absorbed centuries of Aragonese and
+        Savoy overlay on Roman foundations.
+      </p>
+
+      <div class="acq-pullquote">
+        <p>
+          “Cagliari offers something genuinely rare among Mediterranean capitals: authenticity that has not yet been
+          monetised, combined with infrastructure that makes it genuinely liveable year-round.”
+        </p>
+      </div>
+
+      <p>
+        The investment thesis is not purely speculative. Rental demand in Cagliari operates on two registers that most
+        coastal Sardinian markets cannot replicate. The first is seasonal — a growing short-term tourism market serviced
+        by Cagliari–Elmas International Airport and a cruise port. The second is structural: a stable year-round tenant
+        base of university students, professionals, digital nomads, and early retirees attracted by the city's walkability,
+        climate, and cost of living relative to northern Italy.
+      </p>
+
+      <hr class="acq-rule">
+
+      <h2 class="acq-subhead">The neighbourhood case: where to look and why</h2>
+
+      <p>
+        Within the centro storico, Castello and Marina represent the clearest investment proposition. Castello — the
+        elevated medieval citadel — attracts buyers seeking architectural provenance and panoramic terraces. Stock here is
+        scarce by definition: planning regulations protect the entire perimeter, and meaningful new supply is not possible.
+      </p>
+
+      <p>
+        Marina, the grid of narrow lanes between the bastions and the port, is the neighbourhood with the most immediate
+        rental yield logic. Its short-let market is active and well-reviewed; its proximity to Via Roma — the city's
+        principal commercial artery, lined with arcaded palazzos — gives it year-round footfall.
+      </p>
+
+      <p>
+        Villanova offers a quieter alternative with its own loyal constituency. This is the neighbourhood that Cagliari
+        locals themselves increasingly covet — smaller buildings, internal gardens, and a human scale that Castello's
+        tourist-facing grandeur does not always permit.
+      </p>
+
+      <hr class="acq-rule">
+
+      <h2 class="acq-subhead">Poetto and the coastal supplement</h2>
+
+      <p>
+        Eight kilometres southeast of the historic centre, Poetto beach extends in a near-continuous arc of pale sand to
+        the headland of Sella del Diavolo. For buyers who want proximity to the city's year-round infrastructure alongside
+        genuine beach access, this corridor offers something the strictly coastal markets cannot: the full urban offer
+        within a short taxi ride, alongside sand that would anchor a world-class resort elsewhere in Europe.
+      </p>
+
+      <p>
+        The airport connection underwrites the entire thesis. Cagliari–Elmas is served by an expanding roster of low-cost
+        and full-service European carriers, with direct connections to London, Paris, Amsterdam, Madrid, Frankfurt, and
+        numerous secondary cities. For buyers tracking resale liquidity, Cagliari's aviation infrastructure meaningfully
+        reduces the risk profile relative to markets served by a single seasonal route.
+      </p>
+
+      <p>
+        The city is also, increasingly, a deliberate relocation destination rather than merely a second-home market. The
+        combination of a Mediterranean climate, walkable urban fabric, cultural and gastronomic infrastructure, and property
+        prices that represent genuine value against northern Italian or northern European equivalents has attracted a
+        measurable inflow of remote workers, early retirees, and families seeking a structural change of context.
+      </p>
+
+      <p>
+        The legal framework warrants the same diligence as any Italian historic-centre acquisition. Sardinia's regional
+        landscape plan imposes specific constraints on properties within designated zones, and the centro storico carries
+        its own layer of cultural heritage protection that governs facade alterations, window specifications, and roofing
+        materials. Buyers should commission a full cadastral compliance review before committing.
+      </p>
+
+      <p>
+        What Cagliari offers, in the end, is the thing that is genuinely scarce in European property markets: a city that
+        has not yet priced in its own quality. The infrastructure, climate, historic fabric, university, port, and airport
+        connectivity already exist. The market simply has not yet reflected them at the level of capital cities of equivalent
+        standing.
+      </p>
+
+    </article>
+
+    <aside class="acq-sidebar">
+
+      <div class="acq-sidebar-box">
+        <h3>Market at a Glance</h3>
+
+        <div class="acq-stat">
+          <span class="acq-stat-label">Cagliari average €/m²</span>
+          <span class="acq-stat-value">€2,200–2,550</span>
+        </div>
+
+        <div class="acq-stat">
+          <span class="acq-stat-label">Castello prime €/m²</span>
+          <span class="acq-stat-value">€2,800–3,500</span>
+        </div>
+
+        <div class="acq-stat">
+          <span class="acq-stat-label">Annual price growth</span>
+          <span class="acq-stat-value up">4–5%</span>
+        </div>
+
+        <div class="acq-stat">
+          <span class="acq-stat-label">Rental growth</span>
+          <span class="acq-stat-value up">+15%</span>
+        </div>
+
+        <div class="acq-stat">
+          <span class="acq-stat-label">Cruise arrivals</span>
+          <span class="acq-stat-value">500,000+</span>
+        </div>
+
+        <div class="acq-stat">
+          <span class="acq-stat-label">Renovation tax relief</span>
+          <span class="acq-stat-value up">50%</span>
+        </div>
+
+        <div class="acq-stat">
+          <span class="acq-stat-label">Median days on market</span>
+          <span class="acq-stat-value">30–90 days</span>
+        </div>
+      </div>
+
+      <div class="acq-sidebar-box">
+        <h3>Neighbourhood Snapshot</h3>
+        <p><strong>Castello:</strong> Medieval citadel, scarce supply, panoramic terraces. Best for capital appreciation and character.</p>
+        <p><strong>Marina:</strong> Historic merchant quarter, active short-let market, Via Roma frontage. Best for rental yield.</p>
+        <p><strong>Villanova:</strong> Quieter, residential, renovation opportunity. Best for long-term hold.</p>
+        <p><strong>Poetto:</strong> Beach access, new penthouses, urban connectivity. Best for lifestyle buyers.</p>
+      </div>
+
+      <div class="acq-sidebar-box">
+        <h3>Legal Due Diligence</h3>
+        <p>
+          Historic-centre properties in Cagliari carry cultural heritage constraints on facades, windows, and materials
+          alongside Sardinia's regional landscape plan.
+        </p>
+        <p>
+          A full cadastral compliance review and specialist Sardinian property legal counsel are essential prior to commitment.
+        </p>
+      </div>
+
+      <div class="acq-sidebar-box">
+        <h3>AcquireSide View</h3>
+        <p>
+          Cagliari is the most compelling urban proposition in the Italian south for buyers who understand that the real
+          opportunity in Sardinia is not purely coastal.
+        </p>
+        <p>
+          The historic centre remains significantly mispriced against European comparables.
+        </p>
+      </div>
+
+    </aside>
+  </div>
+
+  <footer class="acq-footer" role="contentinfo">
+    <div class="acq-footer-inner">
+
+      <a href="#" class="acq-footer-brand">
+        <span class="acq-logo-name">AcquireSide</span>
+        <span class="acq-logo-sub">Property</span>
+      </a>
+
+      <div>
+        <div class="acq-disclaimer">
+          <strong>Important notice.</strong>
+          We are not financial advisors, investment advisors, tax advisors, legal advisors, mortgage advisors, or regulated
+          financial intermediaries. This article is provided for general information and market-intelligence purposes only.
+          It should not be relied upon as financial, investment, legal, tax, mortgage, or real-estate advice, nor as a
+          recommendation to buy, sell, finance, or invest in any property or asset. Buyers and investors should conduct
+          independent due diligence and seek advice from qualified professional advisors before making any transaction decision.
+        </div>
+
+        <div class="acq-footer-small">
+          © 2026 AcquireSide Property · All rights reserved.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+</div>
